@@ -1,24 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
-<title>Swimmer · Building instructions</title>
-<style>
-* {box-sizing:border-box}
-body {margin:0;background:#effaff;color:#0a2a53;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100vh;min-height:100svh;place-items:center;padding:1.5rem;text-align:center}
-h1 {font-size:clamp(2.5rem,12vw,5.5rem);letter-spacing:-.05em;line-height:1.1;margin:1.25rem 0 .75rem}
-p {font-size:clamp(1.125rem,4.5vw,1.375rem);line-height:1.5;margin:0 auto;max-width:22em;text-wrap:balance}
-header {height:.55rem;width:4.5rem;background:repeating-linear-gradient(110deg,#17b8db 0 11px,transparent 11px 15px);margin:auto;transform:skewX(-12deg)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B2846">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>The Art of Butterfly · Building instructions</title>
+  <link rel="stylesheet" href="../guide.css">
+  <style>:root { --dark: #0B2846; --accent: #59D9F5; --strong: #07548B; --tint: #E5F4FF; }</style>
 </head>
 <body>
 <main>
-<header aria-hidden="true"></header>
-<h1>Swimmer</h1>
-<p>Building instructions coming soon.</p>
+  <header>
+    <div class="strip"><b>Swimmer</b><span>Building instructions</span></div>
+    <h1>The Art of <br>Butterfly</h1>
+    <p class="counts">600 pieces <span>/</span> 239 pages</p>
+  </header>
+
+  <section class="model" aria-label="Explore the finished model">
+    <input id="front" type="radio" name="angle" checked>
+    <input id="second" type="radio" name="angle">
+    <div class="art">
+      <img src="front.png" alt="A swimmer in a red cap facing you in the center lane below block 3.">
+      <img src="second.png" alt="An angled view of the swimmer, starting blocks and two lane dividers.">
+    </div>
+    <div class="switch">
+      <label for="front">Front view</label>
+      <label for="second">Three-quarter view</label>
+    </div>
+  </section>
+
+  <nav aria-label="Get the building guide">
+    <a class="open" href="The-Art-of-Butterfly.pdf" type="application/pdf">
+      Open instructions
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+    <a class="save" href="The-Art-of-Butterfly.pdf" download="The-Art-of-Butterfly.pdf">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      Download PDF <span>31.5 MB</span>
+    </a>
+  </nav>
 </main>
 </body>
 </html>

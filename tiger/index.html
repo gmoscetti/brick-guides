@@ -1,24 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
-<title>Tiger · Building instructions</title>
-<style>
-* {box-sizing:border-box}
-body {margin:0;background:#fff7ec;color:#073737;font-family:system-ui,-apple-system,sans-serif;display:grid;min-height:100vh;min-height:100svh;place-items:center;padding:1.5rem;text-align:center}
-h1 {font-size:clamp(2.5rem,12vw,5.5rem);letter-spacing:-.05em;line-height:1.1;margin:1.25rem 0 .75rem}
-p {font-size:clamp(1.125rem,4.5vw,1.375rem);line-height:1.5;margin:0 auto;max-width:22em;text-wrap:balance}
-header {height:.55rem;width:4.5rem;background:repeating-linear-gradient(110deg,#f38b32 0 11px,transparent 11px 15px);margin:auto;transform:skewX(-12deg)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#093536">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Beneath the Surface · Building instructions</title>
+  <link rel="stylesheet" href="../guide.css">
+  <style>:root { --dark: #093536; --accent: #FFAA47; --strong: #006966; --tint: #E1F5F0; }</style>
 </head>
 <body>
 <main>
-<header aria-hidden="true"></header>
-<h1>Tiger</h1>
-<p>Building instructions coming soon.</p>
+  <header>
+    <div class="strip"><b>Tiger</b><span>Building instructions</span></div>
+    <h1>Beneath <br>the Surface</h1>
+    <p class="counts">899 pieces <span>/</span> 282 pages</p>
+  </header>
+
+  <section class="model" aria-label="Explore the finished model">
+    <input id="front" type="radio" name="angle" checked>
+    <input id="second" type="radio" name="angle">
+    <div class="art">
+      <img src="front.png" alt="An orange and black tiger peeking over the water in a pond.">
+      <img src="second.png" alt="The striped back of the tiger and two plants at the edge of the pond.">
+    </div>
+    <div class="switch">
+      <label for="front">Front view</label>
+      <label for="second">Rear view</label>
+    </div>
+  </section>
+
+  <nav aria-label="Get the building guide">
+    <a class="open" href="Beneath-the-Surface.pdf" type="application/pdf">
+      Open instructions
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+    <a class="save" href="Beneath-the-Surface.pdf" download="Beneath-the-Surface.pdf">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      Download PDF <span>37.7 MB</span>
+    </a>
+  </nav>
 </main>
 </body>
 </html>

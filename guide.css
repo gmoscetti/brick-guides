@@ -1,0 +1,80 @@
+@font-face {font-family:Archivo;src:url("archivo/Archivo-500.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face {font-family:Archivo;src:url("archivo/Archivo-700.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face {font-family:Archivo;src:url("archivo/Archivo-800.ttf") format("truetype");font-weight:800;font-display:swap}
+* {box-sizing:border-box}
+body {margin:0;background:var(--dark);color:white;font:500 1rem/1.4 Archivo,system-ui,sans-serif}
+main {
+  --pad:clamp(1.75rem,4vw,5.5rem);
+  min-height:100vh;min-height:100svh;display:grid;
+  grid-template-columns:minmax(22rem,41%) 1fr;
+  grid-template-rows:1fr auto;
+  grid-template-areas:"info model" "actions model";
+}
+header {grid-area:info;display:flex;flex-direction:column;align-items:start;justify-content:flex-end;
+  padding:0 var(--pad) clamp(2rem,6vh,5rem)}
+.strip {display:flex;align-items:center;gap:1.25rem;text-transform:uppercase;letter-spacing:.1em;
+  font-size:clamp(.6875rem,.85vw,.875rem);font-weight:700;color:var(--accent);
+  border-bottom:1px solid #ffffff33;width:calc(100% + 2 * var(--pad));margin:0 calc(-1 * var(--pad)) auto}
+.strip b {background:var(--accent);padding:.95rem 1.5rem;min-width:31%;font-weight:800;letter-spacing:.14em;
+  color:var(--dark);text-align:center}
+h1 {font-size:clamp(2.85rem,5.25vw,6.7rem);font-weight:800;line-height:1.03;letter-spacing:-.035em;
+  margin:var(--pad) 0 1.5rem}
+.counts {font-size:clamp(1rem,1.4vw,1.45rem);margin:0}
+.counts span {color:var(--accent);padding:0 .5em}
+.model {grid-area:model;background:white;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:clamp(.75rem,2.5vh,2.2rem);padding:clamp(1rem,3vw,3rem);color:var(--dark)}
+.art {display:grid;align-items:center;justify-items:center;width:100%;height:clamp(17rem,68vh,68rem)}
+.art img {display:none;width:100%;height:100%;min-height:0;object-fit:contain}
+.art {grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#front:checked ~ .art img:first-child, #second:checked ~ .art img:last-child {display:block}
+.switch {display:flex;background:var(--tint);padding:4px}
+input {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+label {display:flex;align-items:center;justify-content:center;padding:.65rem 1.25rem;
+  font-size:.9375rem;font-weight:700;min-height:44px;cursor:pointer;text-align:center}
+#front:checked ~ .switch label:first-child, #second:checked ~ .switch label:last-child {background:var(--dark);color:white}
+#front:focus-visible ~ .switch label:first-child, #second:focus-visible ~ .switch label:last-child {outline:3px solid var(--strong);outline-offset:3px}
+nav {grid-area:actions;display:flex;flex-direction:column;gap:.6rem;padding:0 var(--pad) clamp(2.5rem,17vh,16rem)}
+a {color:inherit;text-decoration:none;display:flex;align-items:center;gap:.65rem;min-height:48px;font-weight:700}
+a:focus-visible {outline:3px solid white;outline-offset:4px}
+svg {fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.open {background:var(--accent);color:var(--dark);padding:1rem 1.3rem;font-size:clamp(1.0625rem,1.45vw,1.45rem);
+  justify-content:space-between;min-height:56px}
+.save {font-size:1rem;justify-content:center}
+.save span {font-size:.9rem;font-weight:500;color:var(--tint)}
+.save svg {color:var(--accent)}
+@media (hover:hover) {
+  .open:hover {background:white}
+  .save:hover {text-decoration:underline;text-underline-offset:.3rem}
+  label:hover {text-decoration:underline;text-underline-offset:.25rem}
+}
+@media (max-width:46rem), (max-aspect-ratio: 4/5) {
+  main {--pad:clamp(1.2rem,6vw,3rem);grid-template-columns:100%;grid-template-rows:auto 1fr auto;
+    grid-template-areas:"info" "model" "actions"}
+  header {padding-bottom:clamp(1rem,2.4vh,1.75rem)}
+  h1 {font-size:clamp(1.65rem,8.3vw,3.9rem);margin:clamp(1rem,2.5vh,2rem) 0 .6rem}
+  h1 br {display:none}
+  .strip {gap:1rem;font-size:clamp(.64rem,2.8vw,.875rem);letter-spacing:.075em}
+  .strip b {min-width:28%;padding:.8rem 1rem}
+  .counts {font-size:clamp(.94rem,4.1vw,1.25rem)}
+  .model {padding:.5rem 1rem 1rem;gap:.4rem}
+  .art {flex:1 1 0;min-height:clamp(12rem,50vw,22rem);height:0;position:relative}
+  .art img {position:absolute;inset:0}
+  label {font-size:clamp(.8rem,3.8vw,1rem);padding:.6rem 1rem}
+  nav {padding:clamp(1rem,2.6vh,2rem) var(--pad) max(.7rem,env(safe-area-inset-bottom));gap:.3rem}
+  nav a {width:min(100%,32rem);margin:0 auto}
+}
+@media (max-height:32rem) and (min-width:36rem) {
+  main {--pad:1.4rem;grid-template-columns:46% 54%;grid-template-rows:1fr auto;
+    grid-template-areas:"info model" "actions model"}
+  .strip {gap:.7rem;font-size:.6rem}
+  .strip b {padding:.6rem .7rem}
+  h1 {font-size:clamp(1.65rem,5.2vw,2.7rem);margin:1rem 0 .6rem}
+  h1 br {display:initial}
+  header {padding-bottom:1rem}
+  .counts,.save {font-size:.9rem}
+  nav {padding:0 var(--pad) .5rem;gap:.2rem}
+  .open {min-height:46px;padding:.6rem 1rem;font-size:1rem}
+  .model {padding:.5rem;gap:.25rem}
+  .art {height:70vh;flex:none;min-height:11rem}
+  label {padding:.5rem .8rem;font-size:.8rem}
+}
